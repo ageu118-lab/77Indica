@@ -50,11 +50,22 @@ cursor:pointer;
 
 <input type="text" placeholder="Telefone">
 
-<input type="text" placeholder="Quem Indicou">
+<input type="text" id="indicadoPor" placeholder="Quem Indicou">
 
 <button>Enviar Indicação</button>
 
 </div>
+  <script>
+const params = new URLSearchParams(window.location.search);
+const parceiro = params.get("parceiro");
+
+if (parceiro) {
+    document.addEventListener("DOMContentLoaded", () => {
+        document.getElementById("indicadoPor").value = decodeURIComponent(parceiro);
+        document.getElementById("indicadoPor").readOnly = true;
+    });
+}
+</script>
 <script type="module" src="script.js"></script>
 </body>
 </html>
